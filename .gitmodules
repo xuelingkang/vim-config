@@ -28,3 +28,6 @@
 [submodule "mac-bin"]
 	path = mac-bin
 	url = https://github.com/xuelingkang/mac-bin.git
+[submodule "pack/plugins/start/vim-tmux"]
+	path = pack/plugins/start/vim-tmux
+	url = https://github.com/tmux-plugins/vim-tmux
