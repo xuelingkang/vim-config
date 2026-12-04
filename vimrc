@@ -1,4 +1,4 @@
-let $PATH = $HOME . '/.local/share/mise/shims:/opt/homebrew/bin:/usr/local/bin:' . $PATH
+let $PATH = '/opt/homebrew/bin:/usr/local/bin:' . $PATH
 
 source ~/.commonvimrc
 
@@ -21,7 +21,7 @@ function! s:FmtCmd(ft) abort
         \ 'jsonc':      'jq .',
         \ 'xml':        'xmllint --format -',
         \ 'yaml':       'yq e -P -',
-        \ 'sql':        'sqlformat - --reindent --keywords upper',
+        \ 'sql':        'sql-formatter -l sql',
         \ 'html':       'prettier --parser html',
         \ 'css':        'prettier --parser css',
         \ 'scss':       'prettier --parser scss',
@@ -62,7 +62,8 @@ function! s:FormatBuffer() abort
   let l:input = join(getline(1, '$'), "\n") . "\n"
   let l:out = system(l:cmd, l:input)
   if v:shell_error || empty(l:out)
-    call s:Report('格式化失败（' . l:exe . ' 报错或输出为空），文件未改动')
+    let l:err = system(l:cmd . ' 2>&1 >/dev/null', l:input)
+    call s:Report('格式化失败：' . strpart(substitute(l:err, '\n', ' ', 'g'), 0, 160))
     return
   endif
 
@@ -95,7 +96,8 @@ function! s:FormatRange() abort
   let l:input = join(getline(l:start, l:end), "\n") . "\n"
   let l:out = system(l:cmd, l:input)
   if v:shell_error || empty(l:out)
-    call s:Report('格式化失败，选区未改动')
+    let l:err = system(l:cmd . ' 2>&1 >/dev/null', l:input)
+    call s:Report('格式化失败：' . strpart(substitute(l:err, '\n', ' ', 'g'), 0, 160))
     return
   endif
 
