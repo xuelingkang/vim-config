@@ -2,6 +2,10 @@ let $PATH = '/opt/homebrew/bin:/usr/local/bin:' . $PATH
 
 source ~/.commonvimrc
 
+" 编码：内部统一 utf-8；打开文件按此顺序探测。GB18030 是 GBK 超集，latin1 兜底必须放最后
+set encoding=utf-8
+set fileencodings=ucs-bom,utf-8,gb18030,gbk,big5,latin1
+
 " 保证 filetype 检测开启，否则 &filetype 为空，所有文件都会走内置缩进
 if !exists("g:did_load_filetypes")
   filetype plugin indent on
