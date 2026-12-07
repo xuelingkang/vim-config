@@ -184,6 +184,5 @@ IdeaVim（`ideavimrc`）：
 
 ## 已知限制
 
-- 格式化器只识别标准 SQL。ProxySQL 的 `LOAD MYSQL QUERY RULES TO RUNTIME` 这类专用语句会让 `sql-formatter` 解析失败，此时文件保持不变并显示错误，需要先注释掉那几行。
-- MacVim 的状态栏由 airline 绘制，不受 `gvimrc` 中 `StatusLine` 高亮组控制。
-- 超过 4 MB 的文件不做格式化，大文件在命令行处理。
+- 超过 4 MB 的文件不做格式化。
+
