@@ -4,6 +4,7 @@ syntax enable
 set showmode
 set showcmd
 set mouse=a
+set hidden
 set encoding=utf-8
 set t_Co=256
 filetype indent on
@@ -28,6 +29,10 @@ set laststatus=2
 set ruler
 colorscheme dracula
 let g:airline#extensions#tabline#enabled = 1
+let g:airline#extensions#tabline#show_buffers = 0
+let g:airline#extensions#tabline#tab_min_count = 2
+let g:airline#extensions#tabline#show_tab_nr = 1
+let g:airline#extensions#tabline#tab_nr_type = 1
 let g:airline#extensions#tabline#formatter = 'default'
 
 " 搜索
@@ -70,9 +75,12 @@ nnoremap <leader>nt :NERDTreeToggle<CR>
 
 " startify书签
 let g:startify_bookmarks = [
+        \ '~/.commonvimrc',
         \ '~/.vimrc',
         \ '~/.ideavimrc',
+        \ '~/.gvimrc',
         \ '~/.zshrc',
+        \ '~/.oh-my-zsh/custom/',
         \ '~/.oh-my-zsh/custom/lazy/',
         \]
 
