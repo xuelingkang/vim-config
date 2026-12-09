@@ -1,14 +1,13 @@
 " 基本配置
 let mapleader=' '
-syntax enable
 set showmode
 set showcmd
 set mouse=a
 set hidden
-set encoding=utf-8
-set t_Co=256
-filetype indent on
-filetype plugin on
+set noerrorbells
+set novisualbell
+set history=1000
+set autoread
 
 " 缩进
 set autoindent
@@ -23,17 +22,9 @@ set relativenumber
 set cursorline
 set wrap
 set linebreak
-set wrapmargin=2
 set scrolloff=5
 set laststatus=2
 set ruler
-colorscheme dracula
-let g:airline#extensions#tabline#enabled = 1
-let g:airline#extensions#tabline#show_buffers = 0
-let g:airline#extensions#tabline#tab_min_count = 2
-let g:airline#extensions#tabline#show_tab_nr = 1
-let g:airline#extensions#tabline#tab_nr_type = 1
-let g:airline#extensions#tabline#formatter = 'default'
 
 " 搜索
 set showmatch
@@ -43,47 +34,26 @@ set ignorecase
 set smartcase
 
 " 编辑
-set backup
-set swapfile
-set undofile
-set backupdir=~/.vim/.backup//
-set directory=~/.vim/.swp//
-set undodir=~/.vim/.undo//
-set autochdir
-set noerrorbells
-set novisualbell
-set history=1000
-set autoread
-" 如果行尾有多余的空格（包括 Tab 键），该配置将让这些空格显示成可见的小方块
-set listchars=tab:»■,trail:■
+" 行尾多余的空格显示成可见的小方块；Tab 按空格显示，与普通缩进无差别
+set listchars=tab:\ \ ,trail:■
 set list
 " 命令模式下，底部操作指令按下 Tab 键自动补全。第一次按下 Tab，会显示所有匹配的操作指令的清单；第二次按下 Tab，会依次选择各个指令
 set wildmenu
 set wildmode=longest:list,full
 set clipboard=unnamedplus,unnamed
 " 记住光标位置
-au BufReadPost * if line("'\"") > 0|if line("'\"") <= line("$")|exe("norm '\"")|else|exe "norm $"|endif|end
+augroup commonVimCursor
+  autocmd!
+  au BufReadPost * if line("'\"") > 0|if line("'\"") <= line("$")|exe("norm '\"")|else|exe "norm $"|endif|end
+augroup END
 
-" 搜索选中的文本
-vnoremap // y/<C-r>"<CR>
+" 搜索选中的文本（\V 关掉魔法，/ 与 \ 转义）
+vnoremap // y/\V<C-r>=escape(@", '/\')<CR><CR>
 
 " 清除搜索
 nnoremap <C-L> :noh<CR>:let @/ = '\%^\%$'<CR>
 
 " NERDTree
 nnoremap <leader>nt :NERDTreeToggle<CR>
-
-" startify书签
-let g:startify_bookmarks = [
-        \ '~/.commonvimrc',
-        \ '~/.vimrc',
-        \ '~/.ideavimrc',
-        \ '~/.gvimrc',
-        \ '~/.zshrc',
-        \ '~/.oh-my-zsh/custom/',
-        \ '~/.oh-my-zsh/custom/lazy/',
-        \]
-
-map <silent> <F5> :let @+ = expand('%:p')<CR>
 
 
