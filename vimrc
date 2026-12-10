@@ -25,17 +25,8 @@ colorscheme dracula
 let g:airline#extensions#tabline#enabled = 1
 let g:airline#extensions#tabline#show_buffers = 1
 let g:airline#extensions#tabline#show_tabs = 0
-let g:airline#extensions#tabline#buffer_min_count = 2
+let g:airline#extensions#tabline#tab_min_count = 2
 let g:airline#extensions#tabline#formatter = 'default'
-
-" tabline 当前 buffer 底色：默认取状态栏 a 段，终端下与背景太接近看不出
-function! AirlineThemePatch(palette)
-  let a:palette.tabline = {
-        \ 'airline_tabsel': ['#f8f8f2', '#44475a', 253, 238],
-        \ }
-  return a:palette
-endfunction
-let g:airline_theme_patch_func = 'AirlineThemePatch'
 
 " startify 书签
 let g:startify_bookmarks = [
