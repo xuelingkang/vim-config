@@ -39,19 +39,15 @@ git submodule update --init --recursive
 
 ## 依赖
 
-```sh
-brew install jq yq prettier sql-formatter
-```
+| 工具 | 用途 |
+|---|---|
+| `jq` | JSON |
+| `xmllint` | XML（系统自带） |
+| `yq` | YAML |
+| `sql-formatter` | SQL |
+| `prettier` | HTML / CSS / SCSS / LESS / JS / TS / Vue / Markdown |
 
-| 工具 | 用途 | 来源 |
-|---|---|---|
-| `jq` | JSON | brew |
-| `xmllint` | XML | 系统自带 `/usr/bin/xmllint` |
-| `yq` | YAML | brew |
-| `sql-formatter` | SQL | brew（依赖 node） |
-| `prettier` | HTML / CSS / SCSS / LESS / JS / TS / Vue / Markdown | brew |
-
-`vimrc` 首行把 `/opt/homebrew/bin` 与 `/usr/local/bin` 补进 `$PATH`——从 Dock 启动的 MacVim 不继承 shell 的 PATH。
+`vimrc` 首行把 `~/.npm-global/bin`、`/opt/homebrew/bin`、`/usr/local/bin` 依次补进 `$PATH`——从 Dock 启动的 MacVim 不继承 shell 的 PATH。
 
 ## 格式化
 

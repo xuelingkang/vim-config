@@ -1,4 +1,4 @@
-let $PATH = '/opt/homebrew/bin:/usr/local/bin:' . $PATH
+let $PATH = $HOME . '/.npm-global/bin:/opt/homebrew/bin:/usr/local/bin:' . $PATH
 
 source ~/.commonvimrc
 
