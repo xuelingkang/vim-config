@@ -28,12 +28,6 @@ let g:airline#extensions#tabline#show_tabs = 0
 let g:airline#extensions#tabline#buffer_min_count = 2
 let g:airline#extensions#tabline#formatter = 'default'
 
-" 终端下 airline 只给 cterm 色号，与背景几乎同色；显式补一组两端都可见的配色
-augroup AirlineTabSel
-  autocmd!
-  autocmd VimEnter,ColorScheme * hi airline_tabsel ctermfg=253 ctermbg=238 guifg=#f8f8f2 guibg=#44475a
-augroup END
-
 " startify 书签
 let g:startify_bookmarks = [
         \ '~/.commonvimrc',
