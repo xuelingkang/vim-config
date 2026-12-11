@@ -47,7 +47,7 @@ git submodule update --init --recursive
 | `sql-formatter` | SQL |
 | `prettier` | HTML / CSS / SCSS / LESS / JS / TS / Vue / Markdown |
 
-`vimrc` 首行把 `~/.npm-global/bin`、`/opt/homebrew/bin`、`/usr/local/bin` 依次补进 `$PATH`——从 Dock 启动的 MacVim 不继承 shell 的 PATH。
+`vimrc` 首行把 `/opt/local/bin` 补进 `$PATH`——从 Dock 启动的 MacVim 不继承 shell 的 PATH。
 
 ## 格式化
 

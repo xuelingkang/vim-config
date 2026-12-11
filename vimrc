@@ -1,4 +1,4 @@
-let $PATH = $HOME . '/.npm-global/bin:/opt/local/bin:' . $HOME . '/.local/share/mise/shims:' . $PATH
+let $PATH = '/opt/local/bin:' . $PATH
 
 source ~/.commonvimrc
 
