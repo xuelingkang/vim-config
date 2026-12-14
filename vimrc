@@ -27,6 +27,22 @@ let g:airline#extensions#tabline#show_buffers = 1
 let g:airline#extensions#tabline#show_tabs = 0
 let g:airline#extensions#tabline#buffer_min_count = 2
 let g:airline#extensions#tabline#formatter = 'default'
+" Vim 处理终端应答（TermResponse）时会重设高亮，把 airline 建好的组清空；应答后检查并重应用一次配色
+function! VimrcFixAirlineColors(...) abort
+  if !exists('g:airline#themes#dracula#palette.tabline')
+    return
+  endif
+  if !empty(synIDattr(synIDtrans(hlID('airline_a')), 'bg', 'gui'))
+    return
+  endif
+  silent! colorscheme dracula
+  silent! redrawtabline
+  silent! redrawstatus
+endfunction
+augroup vimrcTermResponseReapply
+  autocmd!
+  autocmd TermResponse * ++nested call timer_start(20, 'VimrcFixAirlineColors')
+augroup END
 
 " startify 书签
 let g:startify_bookmarks = [
