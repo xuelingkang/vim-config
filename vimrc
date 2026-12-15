@@ -163,6 +163,10 @@ endfunction
 
 " 退出编辑模式自动切换为英文输入法（平台判断统一放在 bin/input-ascii）
 function! InputAscii() abort
+  " <D-v>/<D-a> 等菜单动作在插入态走 i_CTRL-O（mode(1) 为 ni*），随即回到插入态，不切换
+  if mode(1) =~# '^ni'
+    return
+  endif
   let l:script = expand('~/.vim-config/bin/input-ascii')
   if executable(l:script)
     call system(l:script)
